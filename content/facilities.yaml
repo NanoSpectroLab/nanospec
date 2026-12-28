@@ -2,21 +2,28 @@
 - name_ko: 암시야 현미경 기반 Raman/PL 분광기
   name_en: Dark-field microscope-based Raman/PL spectrometer
   spec: 532 nm, 633 nm
+  photo: DF-Raman-PL.jpg
 - name_ko: Fast Raman Scanner
   name_en: Fast Raman Scanner
   spec: 532 nm
+  photo: Fast-Raman.jpg
 - name_ko: 휴대용 Raman 분광기
   name_en: Portable Raman spectrometer
   spec: 785 nm
+  photo: Prtable Raman.jpg
 - name_ko: 암시야 현미경
   name_en: Dark-field microscope
   spec: Nikon Eclipse Ti2
+  photo: DF-microscope.jpg
 - name_ko: UV-Vis 분광기
   name_en: UV-Vis spectrometer
   spec: NanoDrop
+  photo: Uv-Vis-n.jpg
 - name_ko: UV-Vis 분광기
   name_en: UV-Vis spectrometer
   spec: Scinco Mega-U600
+  photo: Uv-Vis-S.jpg
 - name_ko: 열플라즈마 제트 시스템
   name_en: Thermal plasma jet system
   spec: ""
+  photo: Thermal-Plasma-Jet.jpg

@@ -1,5 +1,5 @@
 ---
-import { tr, href, type Lang } from '../lib/i18n';
+import { tr, href, asset, type Lang } from '../lib/i18n';
 import { site, links } from '../lib/data';
 
 interface Props { lang: Lang }
@@ -10,7 +10,10 @@ const { lang } = Astro.props;
     <div>
       <strong>{site.name}</strong><br />
       {tr(lang, site.department_ko, site.department_en)}<br />
-      {tr(lang, site.institution_ko, site.institution_en)}
+      <span class="footer-school">
+        <img src={asset('images/knu-symbol.png')} alt="" width="74" height="28" />
+        <span>{tr(lang, site.institution_ko, site.institution_en)}</span>
+      </span>
     </div>
     <div>
       {tr(lang, site.address_ko, site.address_en)}<br />

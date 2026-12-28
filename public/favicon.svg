@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1b2a5e"/>
+  <!-- 라만 스펙트럼 + 나노입자 -->
+  <path d="M7 46 H17 L21 46 L25 24 L29 46 H35 L39 34 L43 46 H47 L51 18 L55 46 H58" fill="none" stroke="#5fe0d8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51" cy="14" r="4.2" fill="#ffffff"/>
+</svg>

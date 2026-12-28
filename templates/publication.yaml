@@ -1,0 +1,14 @@
+# content/publications/ 에 "연도-제1저자성-제목단어.yaml" 로 저장한다. 예: 2027-kim-sers-sensor.yaml
+type: journal            # journal / chapter / preprint
+year: 2027
+title: 논문 제목
+authors: ["M. Kim", "H. Chang"]      # 'F. Surname' 형식, 논문 순서대로. 책임교수는 "H. Chang" 로 통일
+corresponding: ["H. Chang"]          # 교신저자 (모르면 지워도 됨)
+venue: Journal Name
+volume: "10"
+issue: "2"
+pages: "123-130"
+doi: 10.xxxx/xxxxx
+lab_authors: [minsu-kim]             # 저자 중 연구실 구성원의 파일 이름(id)
+# authors_truncated: true            # 저자 목록이 잘렸을 때만
+# authors_pending: true              # 저자를 정말 못 찾았을 때만

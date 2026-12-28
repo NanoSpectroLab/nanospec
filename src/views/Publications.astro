@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import { getCollection } from 'astro:content';
+import { t, ui, type Lang } from '../lib/i18n';
+import { site } from '../lib/data';
+import { pubSort, leadRoles } from '../lib/format';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const pubs = (await getCollection('publications')).sort(pubSort);
+const years = [...new Set(pubs.map((p) => p.data.year))];
+const count = (type: string) => pubs.filter((p) => p.data.type === type).length;
+const leadCount = pubs.filter((p) => leadRoles(p.data).length > 0).length;
+const filters = [
+  { key: 'all', ko: `전체 (${pubs.length})`, en: `All (${pubs.length})` },
+  { key: 'lead', ko: `주저자 (${leadCount})`, en: `Lead author (${leadCount})` },
+  { key: 'journal', ko: `학술지 (${count('journal')})`, en: `Articles (${count('journal')})` },
+  { key: 'chapter', ko: `단행본 챕터 (${count('chapter')})`, en: `Book chapters (${count('chapter')})` },
+  { key: 'preprint', ko: `프리프린트 (${count('preprint')})`, en: `Preprints (${count('preprint')})` },
+];
+---
+<Base lang={lang} path="publications" title={t(lang, ui.nav.publications)}>
+  <div class="wrap">
+    <div class="page-title">
+      <h1>{t(lang, ui.nav.publications)}</h1>
+      <p>
+        {lang === 'en'
+          ? 'Listed by year. A complete and up-to-date list is also available on '
+          : '연도순 목록입니다. 최신 전체 목록은 '}
+        <a href={site.scholar_url} target="_blank" rel="noopener">Google Scholar</a>{lang === 'en' ? '.' : '에서도 볼 수 있습니다.'}
+      </p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter">
+      {filters.map((f, i) => (
+        <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{lang === 'en' ? f.en : f.ko}</button>
+      ))}
+    </div>
+
+    {years.map((y) => (
+      <section class="year-block">
+        <div class="year-head"><h2 style="margin:0">{y}</h2></div>
+        <ol class="pubs">
+          {pubs.filter((p) => p.data.year === y).map((p) => <PubItem pub={p} lang={lang} />)}
+        </ol>
+      </section>
+    ))}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var buttons = document.querySelectorAll('.filters button');
+      function apply(key) {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === key ? 'true' : 'false'); });
+        document.querySelectorAll('ol.pubs li').forEach(function (li) {
+          li.hidden = !(key === 'all' || (key === 'lead' ? li.dataset.lead === '1' : li.dataset.type === key));
+        });
+        document.querySelectorAll('.year-block').forEach(function (s) {
+          var any = Array.prototype.some.call(s.querySelectorAll('li'), function (li) { return !li.hidden; });
+          s.hidden = !any;
+        });
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+    })();
+  </script>
+</Base>

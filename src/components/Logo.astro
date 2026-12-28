@@ -1,0 +1,9 @@
+---
+interface Props { size?: number; color?: string; accent?: string }
+const { size = 34, color = '#1b2a5e', accent = '#0d8f8a' } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Nanospectroscopy Lab logo">
+  <rect width="64" height="64" rx="14" fill={color}></rect>
+  <path d="M7 46 H17 L21 46 L25 24 L29 46 H35 L39 34 L43 46 H47 L51 18 L55 46 H58" fill="none" stroke={accent === '#0d8f8a' ? '#5fe0d8' : accent} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+  <circle cx="51" cy="14" r="4.2" fill="#ffffff"></circle>
+</svg>

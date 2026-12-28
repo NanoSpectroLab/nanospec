@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { t, tr, ui, type Lang } from '../lib/i18n';
+import { readYaml } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const ed = readYaml<any>('content/education.yaml');
+const topics = (await getCollection('research'))
+  .filter((r) => r.data.area === 'education')
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base lang={lang} path="science-education" title={t(lang, ui.nav['science-education'])}>
+  <div class="wrap">
+    <div class="page-title">
+      <h1>{t(lang, ui.nav['science-education'])}</h1>
+      <p>{tr(lang, ed.intro_ko, ed.intro_en)}</p>
+    </div>
+
+    <div class="grid cols-3">
+      {topics.map((r) => (
+        <div class="card education">
+          <h3>{tr(lang, r.data.title, r.data.title_en)}</h3>
+          <p class="muted small">{tr(lang, r.data.summary, r.data.summary_en)}</p>
+        </div>
+      ))}
+    </div>
+
+    <section class="block">
+      <h2>{lang === 'en' ? 'Programs' : '운영 프로그램'}</h2>
+      <ul class="timeline">
+        {ed.programs.map((p: any) => (
+          <li>
+            <span class="when">{lang === 'en' ? p.when_en ?? p.when : p.when}</span>
+            <span>{tr(lang, p.title_ko, p.title_en)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

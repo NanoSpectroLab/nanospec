@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { t, tr, ui, type Lang } from '../lib/i18n';
+import { fmtDate, newsSort } from '../lib/format';
+import { site } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const all = newsSort(await getCollection('news'));
+// 고정 공지: 맨 위 상자에 본문까지 보여 준다 (아래 연도별 목록에는 다시 나오지 않는다)
+const pinned = all.filter((n) => n.data.pinned);
+const news = all.filter((n) => !n.data.pinned);
+const years = [...new Set(news.map((n) => n.data.date.getUTCFullYear()))];
+---
+<Base lang={lang} path="news" title={t(lang, ui.nav.news)}>
+  <div class="wrap">
+    <div class="page-title"><h1>{t(lang, ui.nav.news)}</h1></div>
+    {pinned.length > 0 && (
+      <section class="pin-box">
+        {pinned.map((n) => (
+          <article class="pin-card">
+            <div class="pin-head">
+              <span class="tag pin">{t(lang, ui.home.pinned)}</span>
+              <h2>{tr(lang, n.data.title, n.data.title_en)}</h2>
+            </div>
+            <div class="pin-body">
+              {tr(lang, n.data.detail, n.data.detail_en) && <p>{tr(lang, n.data.detail, n.data.detail_en)}</p>}
+              <p>{lang === 'en' ? 'Contact: ' : '문의: '}<a href={`mailto:${site.email}`}>{site.email}</a></p>
+            </div>
+          </article>
+        ))}
+      </section>
+    )}
+    {years.map((y) => (
+      <section>
+        <h2>{y}</h2>
+        <ul class="news-list">
+          {news.filter((n) => n.data.date.getUTCFullYear() === y).map((n) => (
+            <li><time>{fmtDate(n.data.date)}</time><span>{tr(lang, n.data.title, n.data.title_en)}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

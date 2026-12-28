@@ -1,0 +1,29 @@
+# 사이트 전체 설정. 연구실 이름·연락처·메뉴 스위치는 여기서 바꾼다.
+name: Nanospectroscopy Lab        # 기존 구글 사이트 이름 (사이트 이름은 책임자가 정함)
+institution_ko: 강원대학교
+institution_en: Kangwon National University
+department_ko: 과학교육학부 화학교육전공   # 문서마다 '학부/학과'가 달라 확인 필요
+department_en: Division of Science Education (Chemistry Education)
+
+tagline_ko: >-
+  나노물질의 거동이 매개하는 빛과 물질의 상호작용을 연구합니다. 나노물질의 광학적 특성을 이용한
+  라만 분광을 바탕으로, 조기 질병 진단과 환경 안전을 위한 센서를 만듭니다.
+tagline_en: >-
+  We develop new ways to study the light–matter interactions mediated by nanomaterial behavior.
+  Built on Raman spectroscopy that exploits the optical properties of nanomaterials, we engineer
+  sensors for early disease detection and environmental safety.
+motto_ko: 열정과 자기주도성으로 각자의 연구를 함께 이어 가는 팀입니다.
+motto_en: A team walking together on our own research, with passion and self-motivation.
+
+address_ko: 강원대학교 사범대학 교육 4호관 410호, 강원도 춘천시 (24341)
+address_en: Room 410, Education Building 4, College of Education, Kangwon National University, Chuncheon, Gangwon 24341, Republic of Korea
+phone: "+82-33-250-6733"
+email: hjchang@kangwon.ac.kr
+scholar_url: https://scholar.google.com/citations?user=70rKrpYAAAAJ&hl=en
+
+# 지도: 구글 지도 검색어. 연락처 페이지에 지도를 넣는다. 비우면 지도 없이 링크만 나온다.
+map_query: Kangwon National University College of Education, Chuncheon
+
+# 구글 캘린더 '퍼가기' 주소(https://calendar.google.com/calendar/embed?src=... 로 시작). 비우면 달력은 나오지 않는다.
+# 공개해도 되는 일정만 담긴 캘린더를 따로 만들어 쓸 것.
+calendar_embed_url: ""

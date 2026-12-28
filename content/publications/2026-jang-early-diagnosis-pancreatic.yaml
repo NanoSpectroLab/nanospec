@@ -1,0 +1,36 @@
+type: journal
+year: 2026
+title: 'Early diagnosis of pancreatic ductal adenocarcinoma by signal-enhanced lateral flow immunoassay: SELFI'
+authors:
+- S. Jang
+- M. Shin
+- J. Han
+- H.-J. Bae
+- Y. Youn
+- H.-S. Cho
+- K. Yoo
+- J.-S. Chu
+- J. An
+- G. An
+- H. Chang
+- J.-H. Hwang
+- J. Kim
+- J. Song
+- J.-C. Lee
+- L. P. Lee
+- B.-H. Jun
+corresponding:
+- J. Kim
+- J. Song
+- J.-C. Lee
+- L. P. Lee
+- B.-H. Jun
+venue: Nature Communications
+volume: '17'
+issue: '1'
+pages: '2768'
+doi: 10.1038/s41467-026-69204-7
+sources:
+- scholar
+- openalex
+notes: 저자 목록은 OpenAlex 기준으로 보충함. 교신저자 표시도 OpenAlex 기준이라 출판본에서 확인 필요

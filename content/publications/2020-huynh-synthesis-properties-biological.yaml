@@ -1,0 +1,22 @@
+type: journal
+year: 2020
+title: Synthesis, properties, and biological applications of metallic alloy nanoparticles
+authors:
+- K.-H. Huynh
+- X.-H. Pham
+- J. Kim
+- S. H. Lee
+- H. Chang
+- W.-Y. Rho
+- B.-H. Jun
+venue: International Journal of Molecular Sciences
+volume: '21'
+issue: '14'
+pages: '5174'
+doi: 10.3390/ijms21145174
+sources:
+- cv
+- openalex
+corresponding:
+- B.-H. Jun
+notes: 교신저자 표시는 OpenAlex 기준. 출판본 확인 필요

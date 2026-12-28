@@ -1,0 +1,21 @@
+type: journal
+year: 2025
+title: 'CRISPR-Cas9 gene therapy: non-viral delivery and stimuli-responsive nanoformulations'
+authors:
+- H. Lee
+- W.-Y. Rho
+- Y.-H. Kim
+- H. Chang
+- B.-H. Jun
+corresponding:
+- H. Chang
+- B.-H. Jun
+venue: Molecules
+volume: '30'
+issue: '3'
+pages: '542'
+doi: 10.3390/molecules30030542
+sources:
+- scholar
+- openalex
+notes: 교신저자 표시는 OpenAlex 기준. 출판본 확인 필요

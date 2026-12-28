@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { asset, t, tr, ui, type Lang } from '../lib/i18n';
+import { albums, photos } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const used = albums.filter((a) => photos.some((p) => p.album === a.id));
+const noAlbum = photos.some((p) => !p.album || !albums.some((a) => a.id === p.album));
+const years = [...new Set(photos.map((p) => String(p.date).slice(0, 4)).filter(Boolean))];
+---
+<Base lang={lang} path="album" title={t(lang, ui.nav.album)}>
+  <div class="wrap">
+    <div class="page-title"><h1>{t(lang, ui.nav.album)}</h1></div>
+
+    {photos.length === 0 && <p class="muted">{lang === 'en' ? 'Photos are being prepared.' : '사진을 준비 중입니다.'}</p>}
+
+    {(used.length > 1 || (used.length > 0 && noAlbum)) && (
+      <div class="filters" id="album-filters">
+        <button type="button" data-album="all" aria-pressed="true">{lang === 'en' ? 'All' : '전체'}</button>
+        {used.map((a) => <button type="button" data-album={a.id} aria-pressed="false">{tr(lang, a.title_ko, a.title_en)}</button>)}
+      </div>
+    )}
+
+    <div class="gallery album-grid">
+      {photos.map((p) => (
+        <figure data-album={p.album ?? ''}>
+          <button type="button" class="photo-btn" data-full={asset(`images/album/${p.photo}`)} data-cap={tr(lang, p.caption_ko, p.caption_en)} aria-label={tr(lang, p.caption_ko, p.caption_en) || (lang === 'en' ? 'Enlarge photo' : '사진 크게 보기')}>
+            <img src={asset(`images/album/${p.photo}`)} alt={tr(lang, p.caption_ko, p.caption_en)} loading="lazy" />
+          </button>
+          {(p.caption_ko || p.caption_en || p.date) && (
+            <figcaption>{tr(lang, p.caption_ko, p.caption_en)}{p.date ? <span class="photo-date">{String(p.date).replace(/-/g, '.')}</span> : null}</figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+
+    <dialog id="lightbox" class="lightbox">
+      <button type="button" class="lb-close" aria-label={lang === 'en' ? 'Close' : '닫기'}>×</button>
+      <img alt="" />
+      <p></p>
+    </dialog>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var buttons = document.querySelectorAll('#album-filters button');
+    var figs = document.querySelectorAll('.album-grid figure');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-album');
+        buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        figs.forEach(function (f) { f.hidden = !(k === 'all' || f.getAttribute('data-album') === k); });
+      });
+    });
+    var dlg = document.getElementById('lightbox');
+    if (!dlg || !dlg.showModal) return;
+    var img = dlg.querySelector('img'), cap = dlg.querySelector('p');
+    document.querySelectorAll('.photo-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        img.src = b.getAttribute('data-full'); cap.textContent = b.getAttribute('data-cap') || '';
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('lb-close')) dlg.close(); });
+  })();
+</script>

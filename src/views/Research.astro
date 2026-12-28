@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { asset, t, tr, ui, type Lang } from '../lib/i18n';
+import TopicIcon from '../components/TopicIcon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const all = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { area: 'sers', ko: '나노분광학 · SERS 연구', en: 'Nanospectroscopy & SERS research' },
+  { area: 'education', ko: '과학교육 연구', en: 'Science education' },
+] as const;
+---
+<Base lang={lang} path="research" title={t(lang, ui.nav.research)}>
+  <div class="wrap">
+    <div class="page-title">
+      <h1>{t(lang, ui.nav.research)}</h1>
+      <p>{lang === 'en'
+        ? 'We study and develop Raman spectroscopy, mainly surface-enhanced Raman spectroscopy (SERS), to understand physical and chemical processes at surfaces, interfaces and in biological systems.'
+        : '표면과 계면, 생물계 내부에서 일어나는 물리·화학 과정을 이해하기 위해 라만 분광법, 특히 표면증강 라만 분광법(SERS)을 활용하고 개발합니다.'}</p>
+    </div>
+
+    {groups.map((g) => (
+      <section class="block" style="padding-top:8px">
+        <h2>{lang === 'en' ? g.en : g.ko}</h2>
+        <div class="grid cols-3">
+          {all.filter((r) => r.data.area === g.area).map((r) => (
+            <div class={`card lift ${r.data.area}`}>
+              {r.data.image
+                ? <img src={asset(`images/research/${r.data.image}`)} alt="" style="border-radius:10px;margin-bottom:10px" />
+                : <TopicIcon id={r.id} area={r.data.area} />}
+              <h3>{tr(lang, r.data.title, r.data.title_en)}</h3>
+              <p class="muted small">{tr(lang, r.data.summary, r.data.summary_en)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+  </div>
+</Base>

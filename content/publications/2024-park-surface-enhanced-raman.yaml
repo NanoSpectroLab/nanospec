@@ -1,0 +1,25 @@
+type: journal
+year: 2024
+title: Surface-Enhanced Raman Spectroscopy Monitoring of Enzymatic Domino Reactions on Ag Nanoshells for Sensitive Metabolite Detection
+authors:
+- E. Park
+- E. H. Heo
+- H. Chung
+- S. Jin
+- S. Guo
+- E. Hahm
+- Y. Park
+- H. Chang
+- Y. M. Jung
+corresponding:
+- H. Chang
+- Y. M. Jung
+venue: ACS Applied Nano Materials
+volume: '7'
+issue: '19'
+pages: 22908-22915
+doi: 10.1021/acsanm.4c04114
+sources:
+- scholar
+- openalex
+notes: 교신저자 표시는 OpenAlex 기준. 출판본 확인 필요

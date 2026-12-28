@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { asset, tr, type Lang } from '../lib/i18n';
+import { getEntry } from 'astro:content';
+import { pi, site, shown } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// 사진은 구성원 파일(content/people/hyejin-chang.yaml)의 photo 를 쓴다. pi.yaml 에 photo 가 있으면 그것이 우선.
+const me = await getEntry('people', 'hyejin-chang');
+const photo = pi.photo ?? me?.data.photo;
+
+const sections = [
+  { key: 'positions', ko: '경력', en: 'Positions' },
+  { key: 'education', ko: '학력', en: 'Education' },
+  { key: 'service', ko: '대학 보직', en: 'Administrative service' },
+] as const;
+---
+<Base lang={lang} path="pi" title={tr(lang, pi.name_ko, pi.name_en)}>
+  <div class="wrap">
+    <div class="page-title">
+      <h1>{tr(lang, `${pi.name_ko} 교수`, `Prof. ${pi.name_en}`)}</h1>
+      <p>{tr(lang, pi.title_ko, pi.title_en)} · {tr(lang, site.department_ko, site.department_en)} · {tr(lang, site.institution_ko, site.institution_en)}</p>
+    </div>
+
+    <div class="pi-card">
+      {photo && <img src={asset(`images/people/${photo}`)} alt={pi.name_en} />}
+      <div>
+        <h3>{lang === 'en' ? 'Research interests' : '연구 관심사'}</h3>
+        <ul>{(lang === 'en' ? pi.interests : (pi.interests_ko ?? pi.interests)).map((i: string) => <li>{i}</li>)}</ul>
+        <p class="small">
+          <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phone} ·
+          <a href={site.scholar_url} target="_blank" rel="noopener">Google Scholar</a>
+        </p>
+      </div>
+    </div>
+
+    {sections.map((s) => {
+      const items = (pi[s.key] as any[]).filter(shown);
+      return items.length > 0 && (
+        <section class="block" style="padding-top:26px">
+          <h2>{lang === 'en' ? s.en : s.ko}</h2>
+          <ul class="timeline">
+            {items.map((it) => (
+              <li>
+                <span class="when">{it.when}</span>
+                <span>{lang === 'en' ? it.text : (it.text_ko ?? it.text)}{(lang === 'en' ? it.note : (it.note_ko ?? it.note)) && <><br /><span class="muted small">{lang === 'en' ? it.note : (it.note_ko ?? it.note)}</span></>}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+
+  </div>
+</Base>

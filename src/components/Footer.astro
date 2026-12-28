@@ -1,0 +1,25 @@
+---
+import { tr, href, type Lang } from '../lib/i18n';
+import { site, links } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>{site.name}</strong><br />
+      {tr(lang, site.department_ko, site.department_en)}<br />
+      {tr(lang, site.institution_ko, site.institution_en)}
+    </div>
+    <div>
+      {tr(lang, site.address_ko, site.address_en)}<br />
+      <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phone}
+    </div>
+    <div>
+      <a href={site.scholar_url} rel="noopener" target="_blank">Google Scholar</a>
+      {links.map((l) => <><br /><a href={l.url} rel="noopener" target="_blank">{tr(lang, l.name_ko, l.name_en)}</a></>)}<br />
+      <span class="small">© {new Date().getFullYear()} {site.name}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,19 @@
+# 사진 앨범. 사진 파일은 public/images/album/ 에 넣는다. (scripts/prepare-photos.py 로 크기를 줄이고 위치 정보를 지울 수 있다)
+# - albums: 앨범(묶음) 목록. 앨범 페이지의 필터 버튼이 된다.
+# - photos: 사진 목록. home: true 인 사진만 첫 페이지(최대 6장, 최신순)에 나온다.
+# 사진이 하나도 없으면 '앨범' 메뉴와 홈의 사진 띠는 나오지 않는다. 엑셀 '앨범 목록'·'앨범 사진' 시트로도 고칠 수 있다.
+# 얼굴이 나오는 사진은 본인 공개 동의를 받은 것만 넣는다.
+albums: []
+photos: []
+# 예)
+# albums:
+#   - id: lab-life
+#     title_ko: 연구실 생활
+#     title_en: Lab life
+# photos:
+#   - photo: lab-1.jpg
+#     album: lab-life
+#     date: 2026-12-01
+#     caption_ko: 연구실 전경
+#     caption_en: Our laboratory
+#     home: true

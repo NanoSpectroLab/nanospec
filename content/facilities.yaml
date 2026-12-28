@@ -1,0 +1,22 @@
+# 연구 장비 (기존 Lab Tour 페이지 기준). 사진은 public/images/facilities/ 에 넣고 photo 에 파일 이름을 적는다.
+- name_ko: 암시야 현미경 기반 Raman/PL 분광기
+  name_en: Dark-field microscope-based Raman/PL spectrometer
+  spec: 532 nm, 633 nm
+- name_ko: Fast Raman Scanner
+  name_en: Fast Raman Scanner
+  spec: 532 nm
+- name_ko: 휴대용 Raman 분광기
+  name_en: Portable Raman spectrometer
+  spec: 785 nm
+- name_ko: 암시야 현미경
+  name_en: Dark-field microscope
+  spec: Nikon Eclipse Ti2
+- name_ko: UV-Vis 분광기
+  name_en: UV-Vis spectrometer
+  spec: NanoDrop
+- name_ko: UV-Vis 분광기
+  name_en: UV-Vis spectrometer
+  spec: Scinco Mega-U600
+- name_ko: 열플라즈마 제트 시스템
+  name_en: Thermal plasma jet system
+  spec: ""

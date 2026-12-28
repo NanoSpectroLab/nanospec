@@ -1,0 +1,23 @@
+# 동명이인(Hyejin Chang)으로 확인되어 제외한 논문. 스칼라 프로필에 없는 것을 근거로 판단함 (2026-12-11).
+# OpenAlex 의 저자 ID 에 다른 사람의 논문이 섞여 있어 자동 수집 시 다시 후보로 오를 수 있다.
+- doi: 10.1371/journal.pone.0352342
+  title: Machine learning for predicting emergency department visits in patients with type 2 diabetes
+  reason: 분야가 다름, 스칼라 프로필에 없음
+- doi: 10.1111/acel.70022
+  title: Phosphorylation of an RNA-Binding Protein Rck/Me31b by Hippo Is Essential for Adipose Tissue Aging
+  reason: 분야가 다름, 스칼라 프로필에 없음
+- doi: 10.1038/s44400-025-00051-x
+  title: Plasma GFAP as a mediator and moderator of Aβ, tau, and neurodegeneration in Alzheimer's disease
+  reason: 분야가 다름, 스칼라 프로필에 없음
+- doi: 10.9758/cpn.24.1169
+  title: Visual and Auditory Sensory Impairments Differentially Relate with Alzheimer's Pathology
+  reason: 분야가 다름, 스칼라 프로필에 없음
+- doi: 10.1016/j.forsciint.2026.113122
+  title: Emerging arylcyclohexylamine new psychoactive substances (NMR, GC–MS, LC–QTOF–MS and LC–MS/MS)
+  reason: 법과학 분야(소속 국립과학수사연구원), 스칼라 프로필에 없음
+- doi: 10.1007/s10529-005-2884-5
+  title: Induction method of tyrosine kinase A-mediated cell death in rat pheochromocytoma
+  reason: 연도(2005)·분야가 다름
+- doi: 10.1248/bpb.26.299
+  title: Papyriflavonol A from Broussonetia papyrifera Inhibits the Passive Cutaneous Anaphylaxis Reaction
+  reason: 연도(2003)·분야가 다름

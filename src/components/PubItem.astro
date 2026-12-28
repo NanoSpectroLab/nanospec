@@ -1,0 +1,28 @@
+---
+import { authorsHtml, citationTail, leadRoles } from '../lib/format';
+import { SHOW_DRAFT, labNames } from '../lib/data';
+import type { Lang } from '../lib/i18n';
+
+interface Props { pub: { id: string; data: any }; lang: Lang }
+const { pub, lang } = Astro.props;
+const p = pub.data;
+const roles = leadRoles(p, lang);
+const doiUrl = p.doi ? `https://doi.org/${p.doi}` : null;
+const label = {
+  chapter: lang === 'en' ? 'Book chapter' : '단행본 챕터',
+  preprint: lang === 'en' ? 'Preprint' : '프리프린트',
+};
+---
+<li data-type={p.type} data-lead={roles.length ? '1' : '0'}>
+  <div class="pub-title">
+    {doiUrl ? <a href={doiUrl} target="_blank" rel="noopener">{p.title}</a> : p.title}
+  </div>
+  <div class="pub-authors" set:html={authorsHtml(p, labNames, lang)} />
+  <div class="pub-meta">
+    <span set:html={citationTail(p)} />
+    {p.type === 'chapter' && <span class="tag">{label.chapter}</span>}
+    {p.type === 'preprint' && <span class="tag">{label.preprint}</span>}
+    {roles.map((r) => <span class="tag lead">{r}</span>)}
+  </div>
+  {SHOW_DRAFT && p.notes && <div class="pub-meta"><span class="tag draft">확인 필요</span> {p.notes}</div>}
+</li>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+
+# 개인 자료: 공개 저장소에 올리지 않는다
+연구실-자료-입력표.xlsx
+private/

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, tr, ui, type Lang } from '../lib/i18n';
+import { site, links } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const q = encodeURIComponent(site.map_query || 'Kangwon National University College of Education');
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + q;
+const mapEmbed = site.map_query ? `https://www.google.com/maps?q=${q}&hl=${lang}&z=16&output=embed` : '';
+---
+<Base lang={lang} path="contact" title={t(lang, ui.nav.contact)}>
+  <div class="wrap">
+    <div class="page-title"><h1>{t(lang, ui.nav.contact)}</h1></div>
+    <dl class="kv">
+      <dt>{lang === 'en' ? 'Principal Investigator' : '책임연구자'}</dt>
+      <dd>{lang === 'en' ? 'Prof. Hyejin Chang' : '장혜진 교수'}</dd>
+      <dt>{lang === 'en' ? 'Affiliation' : '소속'}</dt>
+      <dd>{tr(lang, site.department_ko, site.department_en)}, {tr(lang, site.institution_ko, site.institution_en)}</dd>
+      <dt>{lang === 'en' ? 'Address' : '주소'}</dt>
+      <dd>{tr(lang, site.address_ko, site.address_en)}<br /><a href={mapUrl} target="_blank" rel="noopener">{lang === 'en' ? 'Open in Google Maps' : '지도에서 보기'}</a></dd>
+      <dt>{t(lang, ui.common.email)}</dt>
+      <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      <dt>{lang === 'en' ? 'Phone' : '전화'}</dt>
+      <dd>{site.phone}</dd>
+      <dt>Google Scholar</dt>
+      <dd><a href={site.scholar_url} target="_blank" rel="noopener">{lang === 'en' ? 'Profile' : '프로필 보기'}</a></dd>
+    </dl>
+
+    {mapEmbed && (
+      <iframe class="embed map" src={mapEmbed} title={lang === 'en' ? 'Map' : '지도'} loading="lazy" height="360" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    )}
+
+    {links.length > 0 && (
+      <section class="block" style="padding-top:30px">
+        <h2>{lang === 'en' ? 'Related links' : '관련 링크'}</h2>
+        <ul class="linklist">
+          {links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{tr(lang, l.name_ko, l.name_en)}</a></li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>

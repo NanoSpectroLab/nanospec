@@ -1,0 +1,24 @@
+type: journal
+year: 2026
+title: Multiplexed Detection of Cancer Biomarker Using a Dual-Mode Colorimetric-SERS Lateral Flow Immunoassay Based on Elongated Rod Ag Nanoshell (ERNS) SERS Tags
+authors:
+- S. Park
+- Y. Jeong
+- S. Jang
+- C.-H. Yang
+- J.-S. Chu
+- H. Kang
+- S.-M. Park
+- H. Chang
+- B.-H. Jun
+corresponding:
+- B.-H. Jun
+venue: Biosensors
+volume: '16'
+issue: '2'
+pages: '129'
+doi: 10.3390/bios16020129
+sources:
+- scholar
+- openalex
+notes: 교신저자 표시는 OpenAlex 기준. 출판본 확인 필요

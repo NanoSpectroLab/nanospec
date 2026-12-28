@@ -1,0 +1,8 @@
+---
+// 사진이 없는 구성원용 이니셜 아바타 (사진이 생기면 자동으로 사진으로 바뀐다)
+interface Props { name: string; role?: string }
+const { name, role = '' } = Astro.props;
+const words = name.trim().split(/\s+/);
+const initials = /[가-힣]/.test(name) ? name.trim().slice(0, 1) : (words[0]?.[0] ?? '') + (words.length > 1 ? words[words.length - 1][0] : '');
+---
+<div class={`avatar ${role}`} aria-hidden="true">{initials.toUpperCase()}</div>

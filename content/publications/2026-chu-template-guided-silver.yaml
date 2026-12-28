@@ -1,0 +1,25 @@
+type: journal
+year: 2026
+title: Template-guided silver nanoassemblies for reliable surface-enhanced Raman scattering (SERS) detection of environmental toxicants
+authors:
+- J.-S. Chu
+- D. Lee
+- J. Kim
+- Y.-H. Kim
+- K. Yoo
+- H.-J. Bae
+- M. Shin
+- H.-S. Cho
+- H. Chang
+- S.-M. Park
+- H. Kang
+- B.-H. Jun
+corresponding:
+- B.-H. Jun
+venue: Materials & Design
+pages: '115743'
+doi: 10.1016/j.matdes.2026.115743
+sources:
+- scholar
+- openalex
+notes: 저자 목록은 OpenAlex 기준으로 보충함. 교신저자 표시도 OpenAlex 기준이라 출판본에서 확인 필요

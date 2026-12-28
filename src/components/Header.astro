@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { href, t, tr, ui, type Lang } from '../lib/i18n';
+import { site, photos, SHOW_DRAFT } from '../lib/data';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+
+const items = ['research', 'members', 'publications', 'news', 'facilities', ...(photos.length ? ['album'] : []), 'science-education'] as ('research' | 'members' | 'publications' | 'news' | 'facilities' | 'album' | 'science-education')[];
+const other: Lang = lang === 'ko' ? 'en' : 'ko';
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={href(lang)}>
+      <Logo />
+      <span>{site.name}<small>{tr(lang, site.institution_ko, site.institution_en)}</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      {items.map((k) => (
+        <a href={href(lang, k)} aria-current={path === k ? 'page' : undefined}>{t(lang, ui.nav[k])}</a>
+      ))}
+      <a href={href(lang, 'contact')} aria-current={path === 'contact' ? 'page' : undefined}>{t(lang, ui.nav.contact)}</a>
+      <span class="lang" aria-label="Language">
+        <a href={href('ko', path)} aria-current={lang === 'ko' ? 'true' : undefined} hreflang="ko">KO</a>
+        <a href={href('en', path)} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en">EN</a>
+      </span>
+    </nav>
+  </div>
+</header>

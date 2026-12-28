@@ -1,0 +1,14 @@
+# 과학교육 페이지의 프로그램 목록 (기존 구글 사이트 기준 초안)
+intro_ko: 춘천과 강원도의 초·중·고(K-12) 학생을 대상으로 여러 과학교육 프로그램을 운영합니다.
+intro_en: We run science education programs for K-12 students in Chuncheon and Gangwon Province.
+programs:
+  - when: "2022 여름"
+    when_en: "Summer 2022"
+    title_ko: 강원도교육청과 함께한 학교 간 공동 교육과정 (3회)
+    title_en: Inter-school joint curriculum with the Gangwon Provincial Office of Education (3 sessions)
+  - when: ""
+    title_ko: 나노과학 프로그램 — 봉의고등학교
+    title_en: Nanoscience program — Bongui High School
+  - when: ""
+    title_ko: 나노과학 프로그램 — 강원영재교육원(과학)
+    title_en: Nanoscience program — Gangwon Institute for the Gifted (Science)
